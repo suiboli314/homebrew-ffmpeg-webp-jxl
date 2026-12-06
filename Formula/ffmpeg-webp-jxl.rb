@@ -45,7 +45,6 @@ class FfmpegWebpJxl < Formula
     depends_on "libxv"
     depends_on "zlib-ng-compat"
   end
-  end
 
   on_intel do
     depends_on "nasm" => :build
