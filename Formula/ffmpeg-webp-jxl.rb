@@ -39,8 +39,12 @@ class FfmpegWebpJxl < Formula
 
   on_linux do
     depends_on "alsa-lib"
+    depends_on "libx11"
     depends_on "libxcb"
+    depends_on "libxext"
+    depends_on "libxv"
     depends_on "zlib-ng-compat"
+  end
   end
 
   on_intel do
@@ -79,7 +83,12 @@ class FfmpegWebpJxl < Formula
     ]
 
     # Needs corefoundation, coremedia, corevideo
-    args += %w[--enable-videotoolbox --enable-audiotoolbox] if OS.mac?
+    if OS.mac?
+      # Needs corefoundation, coremedia, corevideo
+      args += %w[--enable-videotoolbox --enable-audiotoolbox]
+      # Avoid opportunistic linkage to X11 libraries installed for other formulae
+      args += %w[--disable-libxcb --disable-xlib]
+    end
     args << "--enable-neon" if Hardware::CPU.arm?
 
     system "./configure", *args
